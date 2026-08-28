@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f3b67" />
+  <title>Verifikasi Nomor HP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="app-card" aria-labelledby="page-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Verifikasi Nomor HP</p>
+          <h1 id="page-title">Verifikasi kepemilikan nomor melalui SMS</h1>
+          <p class="subtitle">Masukkan nomor HP Anda, dapatkan kode verifikasi, lalu kirim kode tersebut melalui SMS ke nomor tujuan yang ditampilkan.</p>
+        </div>
+        <button id="settingsToggle" class="icon-button" type="button" aria-label="Pengaturan koneksi" title="Pengaturan koneksi">⚙</button>
+      </header>
+
+      <div class="progress" aria-label="Progress verifikasi">
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="step-labels">
+          <span id="labelStep1" class="active">Nomor HP</span>
+          <span id="labelStep2">Kirim SMS</span>
+          <span id="labelStep3">Selesai</span>
+        </div>
+      </div>
+
+      <div id="alert" class="alert hidden" role="status"></div>
+
+      <section id="step1" class="step active" aria-labelledby="step1Title">
+        <div class="step-number">Langkah 1 dari 3</div>
+        <h2 id="step1Title">Masukkan nomor HP</h2>
+        <p class="step-description">Nomor ini harus sama dengan nomor yang digunakan untuk mengirim SMS verifikasi.</p>
+
+        <label for="phoneNumber">Nomor HP</label>
+        <div class="phone-input-wrap">
+          <span class="country-prefix">+62</span>
+          <input id="phoneNumber" type="tel" inputmode="numeric" autocomplete="tel" placeholder="812 3456 7890" maxlength="20" />
+        </div>
+        <p class="field-hint">Contoh: 081234567890 atau 81234567890.</p>
+
+        <div class="actions right">
+          <button id="createVerificationBtn" class="button primary" type="button">Next</button>
+        </div>
+      </section>
+
+      <section id="step2" class="step" aria-labelledby="step2Title">
+        <div class="step-number">Langkah 2 dari 3</div>
+        <h2 id="step2Title">Kirim kode melalui SMS</h2>
+        <p class="step-description">Gunakan nomor HP yang Anda masukkan pada langkah sebelumnya.</p>
+
+        <div class="verification-panel">
+          <div class="meta-row">
+            <span>Nomor Anda</span>
+            <strong id="displayPhone">-</strong>
+          </div>
+          <div class="code-card">
+            <span class="code-label">Isi SMS</span>
+            <strong id="verificationCode" class="verification-code">-</strong>
+            <button id="copyCodeBtn" class="text-button" type="button">Salin kode</button>
+          </div>
+          <div class="destination-card">
+            <span>Kirim SMS ke</span>
+            <strong id="destinationNumber">-</strong>
+          </div>
+          <div class="status-line">
+            <span class="pulse-dot"></span>
+            <span id="waitingText">Menunggu SMS masuk...</span>
+          </div>
+          <div class="expiry-row">Kode berlaku <strong id="expiryText">5:00</strong></div>
+        </div>
+
+        <div class="actions split">
+          <button id="backBtn" class="button secondary" type="button">Kembali</button>
+          <button id="checkStatusBtn" class="button primary" type="button">Next</button>
+        </div>
+      </section>
+
+      <section id="step3" class="step" aria-labelledby="step3Title">
+        <div class="success-icon">✓</div>
+        <div class="step-number">Langkah 3 dari 3</div>
+        <h2 id="step3Title">Nomor HP berhasil diverifikasi</h2>
+        <p class="step-description">Nomor <strong id="verifiedPhone">-</strong> telah terverifikasi melalui SMS.</p>
+        <div class="result-box">
+          <div><span>Status</span><strong>VERIFIED</strong></div>
+          <div><span>Waktu verifikasi</span><strong id="verifiedAt">-</strong></div>
+        </div>
+        <div class="actions right">
+          <button id="restartBtn" class="button primary" type="button">Verifikasi nomor lain</button>
+        </div>
+      </section>
+
+      <section id="settingsPanel" class="settings-panel hidden" aria-labelledby="settingsTitle">
+        <div class="settings-head">
+          <div>
+            <p class="settings-kicker">Konfigurasi teknis</p>
+            <h2 id="settingsTitle">Backend API</h2>
+          </div>
+          <button id="closeSettingsBtn" class="icon-button" type="button" aria-label="Tutup pengaturan">×</button>
+        </div>
+        <label for="backendUrl">Backend URL</label>
+        <input id="backendUrl" type="url" placeholder="https://your-api.example.com" spellcheck="false" />
+        <p class="field-hint">Disimpan hanya di browser ini menggunakan localStorage. Jangan masukkan secret.</p>
+        <div class="actions right compact">
+          <button id="saveBackendBtn" class="button secondary" type="button">Simpan</button>
+        </div>
+      </section>
+    </section>
+
+    <p class="footer-note">PoC Phone Verification · SMS-originated proof of possession</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
