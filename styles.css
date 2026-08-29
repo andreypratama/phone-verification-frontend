@@ -54,8 +54,13 @@ button { cursor: pointer; }
   align-items: flex-start;
   padding: 40px 44px 28px;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-.eyebrow, .settings-kicker {
+.eyebrow {
   margin: 0 0 10px;
   color: var(--primary);
   font-size: 12px;
@@ -70,6 +75,21 @@ h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.02em; }
 .subtitle { max-width: 720px; margin: 14px 0 0; }
 .step-description { margin: 0 0 28px; }
 
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d6e0ea;
+  border-radius: 999px;
+  background: #f7fbff;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
 .icon-button {
   width: 38px;
   height: 38px;
@@ -92,6 +112,16 @@ h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.02em; }
 .step.active { display: block; animation: fadeIn .22s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .step-number { margin-bottom: 9px; color: var(--primary); font-weight: 750; font-size: 13px; }
+.connection-note {
+  margin: 0 44px 18px;
+  padding: 12px 14px;
+  border: 1px solid #d8e7f4;
+  border-radius: 12px;
+  background: #f5faff;
+  color: #526173;
+  font-size: 13px;
+  line-height: 1.6;
+}
 
 label { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 700; }
 input {
@@ -143,6 +173,7 @@ input:focus { border-color: #6a93b7; box-shadow: 0 0 0 4px rgba(15, 76, 129, .09
 .destination-card { background: var(--primary-soft); }
 .destination-card span { color: #567089; }
 .destination-card strong { font-size: 18px; color: var(--primary-dark); }
+.inline-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .status-line { justify-content: flex-start; border-top: 1px solid #e8edf3; color: #526173; font-size: 14px; }
 .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: #d29b2b; box-shadow: 0 0 0 6px rgba(210,155,43,.12); }
 .expiry-row { padding-top: 0; color: #7c8798; font-size: 12px; }
@@ -152,22 +183,6 @@ input:focus { border-color: #6a93b7; box-shadow: 0 0 0 4px rgba(15, 76, 129, .09
 .result-box > div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 18px; }
 .result-box > div + div { border-top: 1px solid #e8edf3; }
 .result-box span { color: #667085; }
-
-.settings-panel {
-  position: absolute;
-  z-index: 10;
-  top: 18px;
-  right: 18px;
-  width: min(390px, calc(100% - 36px));
-  padding: 22px;
-  border: 1px solid #d8e0ea;
-  border-radius: 18px;
-  background: rgba(255,255,255,.98);
-  box-shadow: 0 20px 52px rgba(15, 31, 50, .18);
-}
-.settings-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
-.settings-head h2 { font-size: 19px; }
-.settings-kicker { margin-bottom: 5px; font-size: 10px; }
 
 .alert { margin: 0 44px 18px; padding: 13px 15px; border-radius: 11px; font-size: 13px; line-height: 1.5; }
 .alert.error { color: var(--danger); background: var(--danger-soft); border: 1px solid #fecdca; }
@@ -184,6 +199,7 @@ input:focus { border-color: #6a93b7; box-shadow: 0 0 0 4px rgba(15, 76, 129, .09
   .progress { padding: 0 24px 24px; }
   .step { padding: 6px 24px 30px; min-height: 390px; }
   .alert { margin: 0 24px 16px; }
+  .connection-note { margin: 0 24px 16px; }
   .subtitle { font-size: 14px; }
   .step-labels { font-size: 10px; }
   .actions.split { flex-direction: column-reverse; align-items: stretch; }
@@ -191,4 +207,27 @@ input:focus { border-color: #6a93b7; box-shadow: 0 0 0 4px rgba(15, 76, 129, .09
   .actions.right { justify-content: stretch; }
   .verification-code { letter-spacing: .07em; }
   .meta-row, .destination-card { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .app-header { align-items: stretch; }
+}
+.settings-panel {
+  position: absolute;
+  z-index: 10;
+  top: 18px;
+  right: 18px;
+  width: min(390px, calc(100% - 36px));
+  padding: 22px;
+  border: 1px solid #d8e0ea;
+  border-radius: 18px;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 20px 52px rgba(15, 31, 50, .18);
+}
+.settings-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.settings-head h2 { font-size: 19px; }
+.settings-kicker {
+  margin: 0 0 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
 }

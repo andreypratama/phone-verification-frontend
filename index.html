@@ -16,7 +16,10 @@
           <h1 id="page-title">Verifikasi kepemilikan nomor melalui SMS</h1>
           <p class="subtitle">Masukkan nomor HP Anda, dapatkan kode verifikasi, lalu kirim kode tersebut melalui SMS ke nomor tujuan yang ditampilkan.</p>
         </div>
-        <button id="settingsToggle" class="icon-button" type="button" aria-label="Pengaturan koneksi" title="Pengaturan koneksi">⚙</button>
+        <div class="header-actions">
+          <div class="status-chip" id="statusChip">IDLE</div>
+          <button id="settingsToggle" class="icon-button" type="button" aria-label="Pengaturan koneksi" title="Pengaturan koneksi">⚙</button>
+        </div>
       </header>
 
       <div class="progress" aria-label="Progress verifikasi">
@@ -29,6 +32,9 @@
       </div>
 
       <div id="alert" class="alert hidden" role="status"></div>
+      <div class="connection-note">
+        Aplikasi ini sekarang bisa di-host sebagai static site. Browser akan menandatangani request langsung ke SMS Verification Gateway memakai URL backend dan HMAC secret yang Anda isi sendiri.
+      </div>
 
       <section id="step1" class="step active" aria-labelledby="step1Title">
         <div class="step-number">Langkah 1 dari 3</div>
@@ -43,7 +49,7 @@
         <p class="field-hint">Contoh: 081234567890 atau 81234567890.</p>
 
         <div class="actions right">
-          <button id="createVerificationBtn" class="button primary" type="button">Next</button>
+          <button id="createVerificationBtn" class="button primary" type="button">Buat Verifikasi</button>
         </div>
       </section>
 
@@ -60,11 +66,15 @@
           <div class="code-card">
             <span class="code-label">Isi SMS</span>
             <strong id="verificationCode" class="verification-code">-</strong>
-            <button id="copyCodeBtn" class="text-button" type="button">Salin kode</button>
+            <button id="copyCodeBtn" class="text-button" type="button">Salin isi SMS</button>
           </div>
           <div class="destination-card">
             <span>Kirim SMS ke</span>
             <strong id="destinationNumber">-</strong>
+            <div class="inline-actions">
+              <button id="copyDestinationBtn" class="text-button" type="button">Salin nomor</button>
+              <a id="openSmsAppBtn" class="text-button" href="#" rel="noopener">Buka Aplikasi SMS</a>
+            </div>
           </div>
           <div class="status-line">
             <span class="pulse-dot"></span>
@@ -75,7 +85,7 @@
 
         <div class="actions split">
           <button id="backBtn" class="button secondary" type="button">Kembali</button>
-          <button id="checkStatusBtn" class="button primary" type="button">Next</button>
+          <button id="checkStatusBtn" class="button primary" type="button">Refresh Status</button>
         </div>
       </section>
 
@@ -102,8 +112,10 @@
           <button id="closeSettingsBtn" class="icon-button" type="button" aria-label="Tutup pengaturan">×</button>
         </div>
         <label for="backendUrl">Backend URL</label>
-        <input id="backendUrl" type="url" placeholder="https://your-api.example.com" spellcheck="false" />
-        <p class="field-hint">Disimpan hanya di browser ini menggunakan localStorage. Jangan masukkan secret.</p>
+        <input id="backendUrl" type="url" placeholder="https://sms-verification-gateway.onrender.com" spellcheck="false" />
+        <label for="hmacSecret">HMAC Secret</label>
+        <input id="hmacSecret" type="password" placeholder="Masukkan HMAC secret" spellcheck="false" autocomplete="off" />
+        <p class="field-hint">Nilai default diarahkan ke server Render, tetapi tetap bisa Anda ubah untuk testing. HMAC secret wajib diisi per sesi dan tidak disimpan di localStorage.</p>
         <div class="actions right compact">
           <button id="saveBackendBtn" class="button secondary" type="button">Simpan</button>
         </div>
@@ -113,6 +125,6 @@
     <p class="footer-note">PoC Phone Verification · SMS-originated proof of possession</p>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

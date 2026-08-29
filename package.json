@@ -1,0 +1,11 @@
+{
+  "name": "phone-verification-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pages": "node scripts/build-pages.js",
+    "dev": "node scripts/serve-static.js",
+    "start": "node scripts/serve-static.js",
+    "test": "node --test"
+  }
+}
